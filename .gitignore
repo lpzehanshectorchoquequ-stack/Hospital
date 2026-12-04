@@ -1,2 +1,6 @@
 # Documentación y contexto
 CONTEXTO_ANTIGRAVITY_HIPERMAXI.md
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
