@@ -1,0 +1,11 @@
+Preparación de datos — Hospital Obrero N.º 1
+Filas: 15000
+Valores vacíos: 0
+Edad: 0 a 89 años
+Filas repetidas exactas, conservadas: 23
+Objetivo 1 (triaje 4 o 5): 8949 (59.66%)
+Objetivo 0 (triaje 1, 2 o 3): 6051
+Referencia de las variables indicadoras: Sexo = Mujer, Día = Lunes
+Columnas de X: Edad, Hora_num, Sexo_Hombre, Dia_Martes, Dia_Miercoles, Dia_Jueves, Dia_Viernes, Dia_Sabado, Dia_Domingo
+El nivel de triaje queda fuera de X. Solo se usa para armar el objetivo.
+Edad y Hora_num quedan sin escalar. El escalado va dentro del entrenamiento.
