@@ -1,0 +1,35 @@
+{
+  "fecha": "2026-12-10",
+  "python": "3.12.14",
+  "pandas": "3.1.2",
+  "matplotlib": "3.11.2",
+  "sha256_entrada": "7831ba8f696d9fec4a09db223574c8a5e2a003b0e1b2919f79d846fdfc6bb567",
+  "entrada_sin_modificar": true,
+  "copias_csv_iguales": true,
+  "pruebas_unitarias_aprobadas": 4,
+  "conciliacion_totales": true,
+  "notebooks": {
+    "01_Analisis_Descriptivo_Triaje.ipynb": {
+      "alcance": "completo",
+      "celdas_codigo": 6,
+      "errores": 0
+    },
+    "02_Analisis_Horarios_Franjas.ipynb": {
+      "alcance": "completo",
+      "celdas_codigo": 6,
+      "errores": 0
+    },
+    "h3_03_evaluacion1_grupal_proyecto_crisp.ipynb": {
+      "alcance": "solo celdas nazareth-eda",
+      "celdas_codigo": 4,
+      "errores": 0
+    },
+    "h3_03_evaluacion1_grupal_proyecto_crisp/h3_03_evaluacion1_grupal_proyecto_crisp.ipynb": {
+      "alcance": "solo celdas nazareth-eda",
+      "celdas_codigo": 4,
+      "errores": 0
+    }
+  },
+  "csv_agregados": 11,
+  "graficos": 7
+}

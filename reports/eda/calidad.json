@@ -19,5 +19,5 @@
   "episodios_triaje_4_5": 8949,
   "porcentaje_triaje_4_5": 59.660000000000004,
   "sha256_entrada": "7831ba8f696d9fec4a09db223574c8a5e2a003b0e1b2919f79d846fdfc6bb567",
-  "version_pandas": "3.0.6"
+  "version_pandas": "3.1.2"
 }

@@ -1,5 +1,9 @@
 # Comprensión de los datos — Nazareth
 
+> Registro histórico de la entrega del 4 de diciembre. Para la revisión del
+> 10 de diciembre, comparación día/noche y contenido corregido del notebook,
+> informe y diapositiva, consultar [la actualización](02_data_understanding_actualizacion.md).
+
 ## A. Responsabilidad y alcance
 
 Fase 2 de CRISP-DM: conocer la estructura, distribución y calidad de los datos antes de prepararlos o entrenar modelos. La unidad de análisis se interpreta como un episodio de atención; no hay identificadores para contar pacientes únicos.
