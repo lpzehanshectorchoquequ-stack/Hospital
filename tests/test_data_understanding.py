@@ -25,6 +25,10 @@ class TestEDA(unittest.TestCase):
         self.assertEqual(calidad["episodios_hora_valida"], 6)
         self.assertEqual(calidad["episodios_triaje_y_hora_validos"], 5)
         self.assertEqual(t["franja"]["episodios"].tolist(), [2, 1, 1, 2])
+        self.assertEqual(t["dia_noche"]["episodios"].tolist(), [2, 4])
+        self.assertEqual(t["dia_noche"]["triaje_valido"].tolist(), [2, 3])
+        self.assertEqual(t["dia_noche"]["triaje_4_5"].tolist(), [1, 1])
+        self.assertAlmostEqual(t["dia_noche"].iloc[1]["porcentaje_4_5_dentro_turno"], 100/3)
         self.assertEqual(t["edad"]["episodios"].tolist(), [2, 1, 0, 0, 0, 2])
         self.assertEqual(t["franja_triaje"].to_numpy().sum(), 5)
         self.assertEqual(calidad["edad_no_valida_incluye_nulos"], 2)
@@ -36,6 +40,7 @@ class TestEDA(unittest.TestCase):
         self.assertEqual(list(t["franja_triaje"].index), FRANJAS)
         self.assertEqual(list(t["franja_triaje"].columns), [1, 2, 3, 4, 5])
         self.assertTrue(t["franja_triaje_porcentajes"].isna().all().all())
+        self.assertTrue(t["dia_noche"]["porcentaje_4_5_dentro_turno"].isna().all())
 
     def test_horas_invalidas_y_categorias_ausentes(self):
         d = pd.DataFrame({"Nivel de triaje": ["4", "4", "x"], "Edad": [30, 30, 30],

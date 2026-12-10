@@ -16,6 +16,7 @@ COLUMNAS = ["Nivel de triaje", "Edad", "Sexo", "Hora", "Día"]
 FRANJAS = ["00:00–06:00", "06:00–12:00", "12:00–18:00", "18:00–24:00"]
 DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
 GRUPOS_EDAD = ["0–17", "18–29", "30–44", "45–59", "60–74", "75–120"]
+TURNOS = ["Día [06:00,18:00)", "Noche [18:00,06:00)"]
 
 
 def frecuencias(serie, categorias, nombre):
@@ -69,6 +70,15 @@ def analizar(datos):
     cruce.index.name = "franja"
     cruce.columns.name = "nivel"
     porcentajes = cruce.div(cruce.sum(axis=1).replace(0, float("nan")), axis=0) * 100
+    # Ventanas de igual duración (12 h); no son tasas por día observado.
+    turno = pd.Series(TURNOS[1], index=base.index).where(
+        ~hora.dt.hour.between(6, 17), TURNOS[0])
+    dia_noche = frecuencias(turno[valido_h], TURNOS, "turno")
+    validos_turno = turno[valido_h & valido_t].value_counts().reindex(TURNOS, fill_value=0)
+    leves_turno = turno[valido_h & valido_t & nivel.isin([4, 5])].value_counts().reindex(TURNOS, fill_value=0)
+    dia_noche["triaje_valido"] = validos_turno
+    dia_noche["triaje_4_5"] = leves_turno
+    dia_noche["porcentaje_4_5_dentro_turno"] = leves_turno / validos_turno.replace(0, float("nan")) * 100
     edad_sexo = pd.crosstab(grupo, sexo).reindex(
         index=GRUPOS_EDAD, columns=["Mujer", "Hombre", "Sin categoría válida"], fill_value=0
     )
@@ -86,6 +96,7 @@ def analizar(datos):
         "hora": frecuencias(hora.dt.hour[valido_h], list(range(24)), "hora"),
         "franja": frecuencias(franja[valido_h], FRANJAS, "franja"),
         "dia": frecuencias(dia, DIAS + ["Sin categoría válida"], "dia"),
+        "dia_noche": dia_noche,
         "franja_triaje": cruce,
         "franja_triaje_porcentajes": porcentajes,
     }
@@ -103,11 +114,19 @@ def graficar(tablas, carpeta):
         ("edad", "Episodios por grupo de edad", "Edad (años)"),
         ("hora", "Demanda por hora: episodios con hora válida", "Hora del día"),
         ("franja", "Demanda por franja: episodios con hora válida", "Franja [inicio, fin)"),
+        ("dia_noche", "Episodios por turno de 12 horas", "Turno [inicio, fin)"),
     ]
     for nombre, titulo, etiqueta in especificaciones:
         fig, ax = plt.subplots(figsize=(9, 4.8))
         tabla = tablas[nombre]
-        ax.bar([str(x) for x in tabla.index], tabla["episodios"], color="#2563eb")
+        barras = ax.bar([str(x) for x in tabla.index], tabla["episodios"], color="#2563eb")
+        if nombre in ("triaje", "franja", "dia_noche"):
+            etiquetas = [f"{int(n):,}\n({p:.2f}%)" if pd.notna(p) else "0\n(sin base)"
+                         for n, p in zip(tabla["episodios"], tabla["porcentaje"])]
+            ax.bar_label(barras, labels=etiquetas, padding=3, fontsize=9)
+            ax.margins(y=.22)
+        ax.text(0, -.23, f"Base del porcentaje: {int(tabla['episodios'].sum()):,} episodios; fuente: CSV seleccionado.",
+                transform=ax.transAxes, fontsize=9)
         ax.set(title=titulo, xlabel=etiqueta, ylabel="Episodios (conteo)")
         ax.grid(axis="y", alpha=.2)
         fig.tight_layout()
