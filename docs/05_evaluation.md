@@ -1,45 +1,65 @@
-# Evaluación de modelos de triaje — Dilan
+# Evaluación y verificación general — Dilan Jose Paco Garcia
 
-Fase 5 de CRISP-DM. Rama: `feat/model-evaluation`.
+Fase 5 de CRISP-DM. Rama: `feat/model-evaluation`. Revisión: 11 de diciembre de 2026.
 
-## Procedencia y autoría
+## Diseño comprobado
 
-Se conserva el historial original de Nazareth y demás autores desde `f7be40c2f59e1dd756c94c9e977f4905d343e612`. Se toman como referencia los bloques de métricas, matriz y ROC de `03_Modelo_Regresion_Logistica_Triaje.ipynb` y `analisis_triaje_regresion_logistica.py`. La evaluación modular, pruebas y comparación base constituyen este aporte. Los archivos originales no se modifican.
+CSV de 15.000 episodios. Entrenamiento: 12.000; prueba: las mismas 3.000 filas para todos los clasificadores y la base. Separación estratificada, semilla 42. Se comprobó el orden de las filas y sus etiquetas contra el CSV. Huella de prueba: `c612a2ca2cd240a644fc58b9a40f537fcd0fa868e7ae0ffa71edb4cf38e4d2b8`.
+
+Clase positiva 1 = triaje 4–5; clase 0 = triaje 1–3. Edad, hora, sexo y día son entradas; el triaje no es predictor. Escalado y codificación se ajustan solo con entrenamiento dentro del pipeline. Umbral fijo 0,5. Hans eligió los hiperparámetros ajustados mediante validación cruzada en entrenamiento, no con prueba. Se conserva su autoría; esta entrega recalcula sus predicciones y reproduce por separado los modelos fijos.
+
+## Resultados en prueba
+
+Precision, recall y F1 corresponden a clase 1. Matrices: filas reales, columnas predichas, orden [0,1].
+
+| Modelo | Accuracy | Precision | Recall | F1 | AUC | Matriz [[VN,FP],[FN,VP]] |
+|---|---:|---:|---:|---:|---:|---|
+| base_mayoritaria | 0.5967 | 0.5967 | 1.0000 | 0.7474 | 0.5000 | [[0, 1210], [0, 1790]] |
+| logistica_fija | 0.4933 | 0.5902 | 0.4933 | 0.5374 | 0.4973 | [[597, 613], [907, 883]] |
+| arbol_fijo | 0.5963 | 0.5972 | 0.9933 | 0.7460 | 0.4857 | [[11, 1199], [12, 1778]] |
+| logistica_ajustada | 0.4957 | 0.5913 | 0.5011 | 0.5425 | 0.4981 | [[590, 620], [893, 897]] |
+| arbol_ajustado | 0.5967 | 0.5967 | 1.0000 | 0.7474 | 0.5154 | [[0, 1210], [0, 1790]] |
+
+## Diagnóstico y decisión
+
+Las etiquetas corresponden al CSV y las probabilidades a la clase 1. La auditoría reproduce accuracy, precision, recall, F1, AUC y matrices de los cinco modelos publicados por Hans (commit `78c1bec22abff0d4263d2338e691ac6cdb048a4f`). No se invirtieron etiquetas, probabilidades ni resultados para subir AUC. La ejecución propia de los tres modelos fijos coincide con Hans.
+
+No se elige ningún clasificador para derivación individual. El árbol ajustado obtiene AUC 0,5154, pero a umbral 0,5 predice clase 1 en todos los episodios y reconoce 0 de los 1.210 episodios de clase 0. La base mayoritaria obtiene exactamente la misma accuracy, 59,67 %. La logística ajustada tampoco aporta una mejora suficiente. Un AUC ligeramente superior a 0,5 no acredita utilidad operativa.
+
+Se elige el análisis descriptivo por hora y triaje para orientar las franjas que deben estudiarse. K-means es un agrupamiento sobre otra población y no tiene AUC de clasificación. No se midieron tiempos de espera ni beneficios de un piloto.
+
+FP = episodio real de triaje 1–3 clasificado como 4–5. FN = episodio real de triaje 4–5 clasificado como 1–3. Los FP merecen especial atención si se propusiera derivar a un circuito de menor prioridad; estos resultados no justifican tal uso. Los niveles 1–3 no equivalen todos a pacientes críticos.
+
+## Comprobaciones
+
+- Cinco pruebas unitarias del evaluador aprobadas.
+- Ejecución de `python -m src.run_evaluation` y conciliación con los resultados fijos de Hans.
+- Auditoría independiente de las mismas 3.000 filas y de las métricas de cinco modelos.
+- Notebook propio ejecutado desde un kernel limpio, sin errores.
+- Las dos copias del notebook general se recorrieron hasta el final con errores permitidos para registrar todos los fallos. La sección autónoma de Dilan funciona; los errores históricos se detallan en `reports/evaluation/verificacion_notebooks.json`. No se certifica ejecución limpia del notebook general.
+
+## Coherencia documental e integración pendiente
+
+La guía conserva resultados históricos distintos: logística 49,37 % frente a 49,33 % reproducido y matrices [[596,614],[905,885]] frente a [[597,613],[907,883]]. Para el árbol, [[19,1191],[20,1770]] frente a [[11,1199],[12,1778]]. También afirma predominio diurno superior al 62 %, mientras Nazareth verifica 59,70 % dentro del turno diurno. Deben sustituirse esas cifras en los bloques de sus responsables.
+
+No se encontró informe editable ni formato V3-0. El texto de esta entrega queda listo para que Kathlen lo integre. Marco debe incorporar `docs/diapositiva_evaluacion_Dilan.md` en la presentación final y conciliar la guía. No se modifica su presentación completa.
+
+Hans aún debe aportar `cluster_urgencias.py` y el Excel para reproducir K-means. Eso no impide evaluar los clasificadores sobre el CSV. Las ramas de datos, preparación, modelado y negocio aún requieren integración del equipo antes de la comprobación final general.
 
 ## Reproducción
-
-Desde la raíz del repositorio, instalar `requirements-evaluation.txt` y ejecutar:
 
 ```powershell
 python -m pip install -r requirements-evaluation.txt
 python -m unittest discover -s tests -p test_model_evaluation.py
 python -m src.run_evaluation
+# Obtener ambos archivos del commit de Hans indicado arriba:
+git show 78c1bec:reports/modeling/metricas.json > hans_metricas.json
+git show 78c1bec:reports/modeling/predicciones_test.csv > hans_predicciones.csv
+python -m src.audit_modeling --report hans_metricas.json --predictions hans_predicciones.csv
 ```
 
-El notebook `notebooks/05_Model_Evaluation.ipynb` utiliza esos mismos módulos.
+Para notebooks: instalar `requirements-evaluation-notebooks.txt`, elegir el kernel de Python del entorno y ejecutar desde la raíz. La auditoría recalcula predicciones publicadas; no repite la búsqueda CV. No se añaden predicciones individuales al repositorio en esta entrega, solo agregados.
 
-## Diseño
+## Autoría y alcance
 
-CSV original: 15.000 episodios. Train/test estratificado 80/20, semilla 42. Ambos modelos y la base reciben exactamente las mismas 3.000 filas de test. El triaje queda fuera de las entradas. Edad, hora, sexo y día son los predictores; el escalado y codificación se ajustan solo con train dentro de pipelines. Los hiperparámetros y el umbral 0,5 se fijan antes de evaluar test; no se seleccionan usando test. Este experimento no replica la búsqueda de hiperparámetros original ni utiliza el Excel del modelado colaborativo.
-
-Clase 0 = triaje 1–3; clase 1 = triaje 4–5. Matrices: filas reales, columnas predichas, orden [0,1]. Precision/recall/F1 de la tabla corresponden a clase 1; el JSON también incluye clase 0.
-
-| Modelo | Accuracy | Precision | Recall | F1 | AUC | Recall clase 0 |
-|---|---:|---:|---:|---:|---:|---:|
-| base_mayoritaria | 0.5967 | 0.5967 | 1.0000 | 0.7474 | 0.5000 | 0.0000 |
-| regresion_logistica | 0.4933 | 0.5902 | 0.4933 | 0.5374 | 0.4973 | 0.4934 |
-| arbol_decision | 0.5963 | 0.5972 | 0.9933 | 0.7460 | 0.4857 | 0.0091 |
-
-## Errores y conclusión
-
-FP significa triaje real 1–3 predicho como 4–5; FN significa el caso inverso. No todos los niveles 1–3 equivalen a casos críticos. La base acierta 59,67% por predecir siempre clase 1 y no reconoce ningún caso clase 0. Ningún modelo supera la accuracy de la base; AUC está próxima a 0,5. Estos resultados no respaldan una derivación automática a Fast-Track ni demuestran reducción de esperas.
-
-No se han medido tiempos de espera, costos ni resultados asistenciales. Falta verificar la procedencia clínica del CSV, validar en otra muestra y acordar con el equipo una fuente única: la rama de modelado colaborativa espera un Excel diferente. No se calculan intervalos de confianza en esta entrega. No hay identificadores de paciente para verificar independencia por persona. Las filas repetidas se conservan como episodios potencialmente distintos.
-
-## Verificaciones
-
-Cinco pruebas unitarias ejecutadas: conteos manuales, predicciones perfectas/invertidas, clasificador constante, una sola clase y entradas inválidas. El script de evaluación se ejecutó correctamente. `reports/evaluation/metrics.json` registra versiones, hash del dataset, hash de índices de test y parámetros. Solo se publican métricas agregadas nuevas.
-
-## Integración pendiente
-
-No existía `develop` remota al revisar. La base `develop` es únicamente local y apunta al commit original; el administrador debe integrar el historial y crear la rama remota antes del PR. No fusionar con `main`.
+Se conserva el historial y el contenido de otros integrantes. Solo se añade la sección de Dilan a las dos copias del notebook general. Las salidas previas de otros autores no se presentan como verificadas. No se dispone de identificadores para comprobar independencia por persona ni de procedencia clínica acreditada del CSV. No se midió validación externa.

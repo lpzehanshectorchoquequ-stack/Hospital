@@ -1,0 +1,27 @@
+{
+  "alcance": "Extraccion textual; sin modificar ni certificar el diseño de la presentacion.",
+  "diapositivas": [
+    {
+      "archivo": "Presentación de Equipo Médico Geométrico Celeste y Crema.pptx",
+      "lamina": "ppt/slides/slide1.xml",
+      "texto": "URGENCIAS: ANÁLISIS Y PREDICCIÓN DE TIEMPOS DE ESPERA EN EL ÁREA DE URGENCIAS DEL HOSPITAL OBRERO N.º 1 DE LA PAZ Estudiantes:  Marco Antonio Calderon Rojas  Nazareth Constantina Padilla Caseres Dilan Jose Paco Padilla Daner Kathlen Lenny Escalante Sirpa Hans Héctor Choque Quenta "
+    },
+    {
+      "archivo": "Presentación de Equipo Médico Geométrico Celeste y Crema.pptx",
+      "lamina": "ppt/slides/slide2.xml",
+      "texto": " 584.833  1.001.766 ENT ENDIMIENTO DEL NEGOCIO  ¿QUÉ PROBLEMA QUEREMOS RESOLV ER? OBJETIVO DE NEGOCIO En el área de Urgencias del Hospital Obrero N.º 1 de La Paz se presentan dificultades en la demanda de atención, lo que puede dificulta la atencion a los pacientes. Implementar una ruta de atención diferenciada para pacientes de niveles 4 y 5. Crear una zona de atención rápida o derivación. se busca REDUCIR CONGESTIÓN Y PRIORIZAR PACIENTES DE MAYOR RIESGO    MÉTR ICA PRINCIPAL DEL PROYECTO Mide la proporción de registros de atención que corresponden a los niveles de triaje. Permite identificar qué proporción de la demanda se concentra en estos niveles ¿Qué m ide? ¿Por qué es important e? Cálculo PORCENTAJE = (REGISTROS DE NIVELES 4 Y 5 / TOTAL DE REGISTROS) × 100 530.555 + 54.278 = 584.833 X 100 58.38% = = Resultado: 58,38%"
+    },
+    {
+      "archivo": "Presentación de Equipo Médico Geométrico Celeste y Crema.pptx",
+      "lamina": "ppt/slides/slide3.xml",
+      "texto": "ENTENDIMIENTO DE LOS DATOS Y EDA ¿HAY D ATOS FALTANTES Y VALORES ATÍPICOS? FUENTE: RESUMEN DE DATOS PROPORCIONADO AL EQUIPO. REGISTROS VÁLIDOS: 1.001.766. UNIDAD DE ANÁLISIS: EPISODIO DE ATENCIÓN. VARIABLE OBSERVADA: NIVEL DE TRIAJE. TIPO DE VARIABLE: CATEGÓRICA ORDINAL. CATEGORÍAS: NIVELES 1, 2, 3, 4 Y 5. Nivel Registros Porcentaje 1 1.219 0,12% 2 63.642 6,35% 3 352.072 35,15% 4 530.555 52,96% 5 54.278 5,42% ¿CÓMO SE DISTRIBUYEN LOS DATOS? El análisis permitió observar la relación entre el nivel de triaje y el tiempo de espera de los pacientes. 58,38 % de los registros corresponden a los niveles 4 y 5. Esto evidencia una alta concentración de pacientes de menor urgencia dentro de la demanda de Urgencias. Hallazgo inter esante Nivel de tr iaje y tiempo de espera ¿QUÉ   R E LA CI O NE S   EXISTE N  Y CUÁL  E S  E L  HA LLAZGO? Este hallazgo permite orientar estrategias para reducir la congestión y mejorar la priorización de la atención."
+    },
+    {
+      "archivo": "Presentación de Equipo Médico Geométrico Celeste y Crema.pptx",
+      "lamina": "ppt/slides/slide4.xml",
+      "texto": "GRACIAS POR LA ATENCIÓN"
+    }
+  ],
+  "informe_editable_encontrado": false,
+  "pendiente": "Marco debe integrar la diapositiva de Dilan; Kathlen el texto de evaluacion en el informe."
+}
