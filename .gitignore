@@ -4,3 +4,6 @@ CONTEXTO_ANTIGRAVITY_HIPERMAXI.md
 # Archivos temporales de Python
 __pycache__/
 *.py[cod]
+
+# Artefacto regenerable de clusterización; se versionan métricas y perfiles agregados.
+reports/clustering/Modelo_Clusterizacion.joblib
