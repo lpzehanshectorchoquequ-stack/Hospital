@@ -44,7 +44,7 @@ La guía conserva resultados históricos distintos: logística 49,37 % frente a 
 
 No se encontró informe editable ni formato V3-0. El texto de esta entrega queda listo para que Kathlen lo integre. Marco debe incorporar `docs/diapositiva_evaluacion_Dilan.md` en la presentación final y conciliar la guía. No se modifica su presentación completa.
 
-Hans aún debe aportar `cluster_urgencias.py` y el Excel para reproducir K-means. Eso no impide evaluar los clasificadores sobre el CSV. Las ramas de datos, preparación, modelado y negocio aún requieren integración del equipo antes de la comprobación final general.
+Actualización de clusterización: se recuperó el script original y se localizó el Excel en los materiales del equipo. La reproducción desde cero coincide con los resultados históricos; véase `docs/CLUSTERIZACION_REPRODUCIBLE.md`. Las ramas de datos, preparación, modelado y negocio aún requieren integración del equipo antes de la comprobación final general.
 
 ## Reproducción
 

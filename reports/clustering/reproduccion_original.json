@@ -1,0 +1,50 @@
+{
+  "fecha": "2026-12-11",
+  "metodo": "Dos ejecuciones nuevas, sin caches; comparación con entrega histórica original.",
+  "script_original_sha256": "a4b83170d1d7fd0e7e7305617dad19cd7a4d7734fdff2032b884fecf53a5318c",
+  "fuente_sha256": "c390a996e4595ec04146a9ed676ddf7365e9bc48ac5272c909a9fd85d13223ea",
+  "codigo_sha256": "2b02358f985af8122ff2208de626acd002fd5ad879c78ca168745c12ef053a0a",
+  "indicadores": {
+    "k": {
+      "historico": 6,
+      "ejecucion_script": 6,
+      "ejecucion_notebook": 6,
+      "coinciden": true
+    },
+    "silhouette": {
+      "historico": 0.32171422243118286,
+      "ejecucion_script": 0.32171422243118286,
+      "ejecucion_notebook": 0.32171422243118286,
+      "coinciden": true
+    },
+    "stability_ari": {
+      "historico": 0.53761588594067,
+      "ejecucion_script": 0.53761588594067,
+      "ejecucion_notebook": 0.53761588594067,
+      "coinciden": true
+    },
+    "sex_sensitivity_ari": {
+      "historico": 0.8295797361830582,
+      "ejecucion_script": 0.8295797361830582,
+      "ejecucion_notebook": 0.8295797361830582,
+      "coinciden": true
+    },
+    "n": {
+      "historico": 1048087,
+      "ejecucion_script": 1048087,
+      "ejecucion_notebook": 1048087,
+      "coinciden": true
+    },
+    "train_n": {
+      "historico": 80000,
+      "ejecucion_script": 80000,
+      "ejecucion_notebook": 80000,
+      "coinciden": true
+    }
+  },
+  "indices_entrenamiento_identicos": true,
+  "etiquetas_identicas": true,
+  "pruebas_clustering_aprobadas": 3,
+  "pruebas_evaluacion_aprobadas": 5,
+  "notebook_ejecutado_sin_errores": true
+}
