@@ -1,14 +1,16 @@
 # 📌 Entrega Oficial Hito 3: Evaluación Grupal del Proyecto (CRISP-DM Fases 1 a 4)
 **Archivo de Entrega Principal:** `h3_03_evaluacion1_grupal_proyecto_crisp.ipynb`  
 **Institución:** Hospital Obrero N.º 1 de La Paz — Caja Nacional de Salud (CNS)  
-**Tema:** Predicción y Gestión de la Demanda por Triaje en Urgencias Hospitalarias mediante Minería de Datos
+**Tema:** Análisis de demanda y clasificación por triaje en urgencias hospitalarias
+
+**Docente:** Ing. Enrique Alejandro Laurel Cossio
 
 ---
 
 ## 👥 Integrantes del Equipo
 1. **Marco Antonio Calderón Rojas**
-2. **Nazareth Constantina Padilla Cáseres**
-3. **Dilan José Paco Padilla**
+2. **Nazareth Constantina Padilla Caceres**
+3. **Dilan Jose Paco Garcia**
 4. **Daner Kathlen Lenny Escalante Sirpa**
 5. **Hans Héctor Choque Quenta**
 
@@ -29,13 +31,9 @@
 
 ---
 
-## 📊 Resumen Ejecutivo de Métricas y Hallazgos Medidos
+## Resumen de la contribución de negocio y despliegue
 
-| Métrica / Concepto | Valor Medido Observado | Justificación de Negocio / Clínica |
-| :--- | :---: | :--- |
-| **Métrica Principal de Negocio (% Triaje 4+5)** | **59.66%** | Demuestra que casi 6 de cada 10 pacientes acuden por dolencias ambulatorias leves. |
-| **Volumen de Pacientes Analizados** | **15,000 episodios** | Base depurada de admisiones de urgencias sin valores nulos. |
-| **Partición Train / Test** | **80% / 20% (Estratificada)** | $12,000$ casos para entrenamiento y $3,000$ casos para evaluación ciega (`seed = 42`). |
-| **Exactitud Test (Árbol Podado)** | **59.63%** | Controla el sobreajuste del baseline y estabiliza la predicción en prueba. |
-| **Sensibilidad Test (Leves - Árbol)** | **98.88%** | Identifica a prácticamente todos los pacientes candidatos a circuito rápido ambulatorio. |
-| **Error Más Crítico a Evitar** | **Falso Positivo de Levedad** | Enviar a un paciente crítico a espera ambulatoria pone en riesgo su vida. |
+- **59,66 %** de episodios con triaje 4–5 (8.949 de 15.000 con nivel válido). La procedencia clínica del CSV de trabajo está por confirmar.
+- **79,17 %** del volumen se registró entre las 06:00 y las 18:00 (11.875 de 15.000 episodios). [Comprensión de datos](https://github.com/lpzehanshectorchoquequ-stack/Hospital/blob/61498b9/docs/02_data_understanding_actualizacion.md).
+- El cuaderno conserva la ejecución de la rúbrica original. La [evaluación reproducible](https://github.com/lpzehanshectorchoquequ-stack/Hospital/blob/f997cf3/docs/05_evaluation.md) que sustenta el cierre del proyecto obtuvo AUC-ROC de **0,4973** en regresión logística y **0,4857** en árbol, frente a **0,5000** en la base mayoritaria.
+- El bloque de despliegue propone validar la demanda con el hospital, medir la espera real y comparar un piloto de atención rápida dirigido por el servicio.

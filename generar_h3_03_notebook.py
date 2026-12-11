@@ -282,14 +282,17 @@ def add_code(source_code, stdout_text="", display_b64_img=None):
 
 # Encabezado
 add_md("""
-# 🏥 Evaluación Grupal de Minería de Datos: Avance CRISP-DM (Fases 1 a 4)
-### Proyecto: Análisis y Predicción de Demanda por Triaje en Urgencias Hospitalarias
-**Institución Asistencial:** Hospital Obrero N.º 1 de La Paz — Caja Nacional de Salud (CNS)
+# Evaluación grupal de Minería de Datos
+### Proyecto: Análisis de demanda y clasificación por triaje en urgencias hospitalarias
+**Institución de aplicación propuesta:** Hospital Obrero N.º 1 de La Paz — Caja Nacional de Salud (CNS)
+
+**Universidad Privada Franz Tamayo · Ingeniería de Sistemas**
+**Docente:** Ing. Enrique Alejandro Laurel Cossio
 
 **Integrantes del Equipo:**
 - Marco Antonio Calderón Rojas
-- Nazareth Constantina Padilla Cáseres
-- Dilan José Paco Padilla
+- Nazareth Constantina Padilla Caceres
+- Dilan Jose Paco Garcia
 - Daner Kathlen Lenny Escalante Sirpa
 - Hans Héctor Choque Quenta
 
@@ -297,9 +300,9 @@ add_md("""
 ### 📌 Índice de Evaluación (10 Preguntas Obligatorias de la Rúbrica):
 * **Fase 1: Entendimiento del Negocio:**
   - **Pregunta 1:** Problema concreto, acción a apoyar (*Fast-Track*), criterio de éxito y población afectada.
-  - **Pregunta 2:** Métrica principal de negocio, fórmula, valor observado (59.66%) y plan de mejora.
+  - **Pregunta 2:** Métrica descriptiva, fórmula y valor observado (59,66 %).
 * **Fase 2: Entendimiento y Preparación de los Datos:**
-  - **Pregunta 3:** Unidad de análisis, origen, volumen (15,000 registros depurados) y filtros.
+  - **Pregunta 3:** Unidad de análisis, origen, volumen (15.000 episodios del CSV de trabajo) y filtros.
   - **Pregunta 4:** Problemas de calidad detectados y preparación aplicada (One-Hot, tratamiento horaria).
 * **Fase 3: Exploración de los Datos (EDA):**
   - **Pregunta 5:** Hallazgo interesante y gráficos demostrativos con títulos, etiquetas y unidades.
@@ -309,68 +312,64 @@ add_md("""
   - **Pregunta 8:** Variables más importantes según el modelo e interpretación prudente de `Edad` sin causalidad.
   - **Pregunta 9:** Desempeño en Test (Accuracy, Precision, Recall, F1), Matriz de Confusión y análisis del error crítico asistencial.
   - **Pregunta 10:** Visualización de decisiones del modelo (Árbol de Decisión y Gráfico de Coeficientes Beta).
+* **Fase 6: Despliegue propuesto y conclusión general.**
+
+Las preguntas 3–10 conservan el desarrollo anterior de la rúbrica. La [revisión de datos](https://github.com/lpzehanshectorchoquequ-stack/Hospital/blob/61498b9/docs/02_data_understanding_actualizacion.md) aclara el alcance del CSV y el bloque final recoge la evaluación reproducible usada en la presentación. Las afirmaciones históricas sobre procedencia y aplicación asistencial requieren validación.
 """)
 
 # Pregunta 1
 add_md("""
 ---
-## Bloque 1: Entendimiento del Negocio
+## Bloque 1. Comprensión del negocio
 
-### Pregunta 1: ¿Qué problema concreto aborda su proyecto, qué decisión o acción busca apoyar y cuál es su criterio de éxito de negocio? Indiquen a quién afecta y cómo se conecta el análisis con esa necesidad.
+### Pregunta 1. Problema, objetivo inicial y decisión que se busca apoyar
 
-* **Problema concreto:** En el Servicio de Urgencias del Hospital Obrero N.º 1 de La Paz existe una saturación crítica de la capacidad operativa debido a una elevada concurrencia de pacientes con patologías de baja complejidad (Triaje 4 y 5) que podrían resolverse en primer nivel o consulta ambulatoria. Esta congestión genera demoras que ponen en peligro potencial a pacientes con afecciones de riesgo vital (Triaje 1, 2 y 3).
-* **Decisión o acción que busca apoyar:** Implementar una **ruta de atención diferenciada (*Fast-Track*) o módulo de derivación rápida** en la admisión para pacientes clasificados en **Triaje 4 y 5**, liberando los boxes de reanimación y médicos especialistas para los pacientes de **Triaje 1, 2 y 3**.
-* **A quién afecta:**
-  1. *Pacientes graves (Niveles 1 a 3):* Riesgo de deterioro clínico por demoras en la atención inicial y falta de camas.
-  2. *Pacientes no urgentes (Niveles 4 y 5):* Tiempos de espera excesivos en salas comunes (frustración e insatisfacción).
-  3. *Equipo médico y de enfermería:* Sobrecarga laboral, fatiga y estrés asistencial.
-* **Criterio de éxito de negocio:** Lograr derivar al menos al **60%** de los pacientes de triaje 4 y 5 al circuito ambulatorio rápido en horarios diurnos (08:00 a 18:00 horas), y reducir en un **25%** el tiempo promedio de espera global en el servicio de urgencias.
+El proyecto nació para estudiar las demoras de primera atención en urgencias y apoyar la planificación de turnos y espacios en el Hospital Obrero N.º 1 de La Paz. El objetivo inicial era medir y predecir el tiempo de espera por episodio, en minutos desde el ingreso registrado hasta el inicio de la primera atención. La variación de la demanda y su posible efecto sobre la espera afectan a pacientes, al personal asistencial y a la coordinación del servicio.
+
+El CSV de trabajo carece de esas dos marcas temporales. El alcance de esta entrega es describir cómo se distribuye la demanda por triaje y horario y explorar si puede clasificarse el triaje registrado. La decisión que se busca apoyar es qué franjas revisar primero y si existen condiciones para probar un circuito de atención rápida (*Fast-Track*) supervisado por el servicio. Los indicadores y las condiciones del piloto se especifican en el bloque de despliegue.
 """)
 
 # Pregunta 2
 add_md("""
----
-### Pregunta 2: ¿Cuál es la métrica principal del proyecto y cómo se calcula? Presenten su fórmula, las variables y unidades involucradas, el valor observado hasta ahora y una acción concreta para mejorarla. Aclaren si es una métrica de negocio o de desempeño del modelo.
-
-* **Aclaración conceptual:** Es una **métrica de negocio** denominada **Tasa de Demanda de Baja Complejidad en Urgencias (% Triaje 4 + 5)**. Mide la magnitud real del problema operativo, a diferencia de las métricas de Machine Learning (como Accuracy o Recall) que miden la precisión algorítmica.
-* **Fórmula:**
-$$\\text{Porcentaje Triaje 4+5} = \\left( \\frac{\\text{Registros de Nivel 4} + \\text{Registros de Nivel 5}}{\\text{Total de Registros Válidos}} \\right) \\times 100$$
-* **Variables y unidades involucradas:**
-  - *Registros Nivel 4 (Urgencia Menor):* $5,956$ episodios de atención médica.
-  - *Registros Nivel 5 (No urgente):* $2,993$ episodios de atención médica.
-  - *Total Registros Válidos:* $15,000$ episodios analizados.
-  - *Unidad:* Porcentaje (%).
-* **Valor observado hasta ahora:** **59.66%** ($8,949$ pacientes no urgentes sobre $15,000$). En la base histórica institucional macro representa el **58.38%** ($584,833$ pacientes sobre $1,001,766$).
-* **Acción concreta para mejorarla:** Establecer dos consultorios de triaje avanzado y derivación temprana hacia la red de policlínicos periféricos de la CNS entre las 08:00 y las 18:00 horas.
+### Pregunta 2: métrica inicial observada
+La proporción de episodios con triaje 4–5 es `(n4+n5)/n_triaje_valido*100`.
+En el CSV de trabajo: `(5956+2993)/15000*100 = 59,66 %`.
+Es una descripción de demanda, distinta de accuracy o AUC. El denominador incluye
+sólo niveles 1–5; no depende de que la edad o la hora sean válidas.
+No mide tiempos de espera ni demuestra que una derivación sea clínicamente adecuada.
+Las cifras españolas de 1.001.766 episodios y 58,38 % son antecedentes sin Excel
+disponible para reproducirlos y no se combinan con este CSV.
 """)
 
-add_code("""
-# Cálculo reproducible de la métrica principal de negocio (Pregunta 2)
-total_atenciones = len(df_valid)
-triaje_4 = (df_valid['Nivel_de_triaje'] == 4).sum()
-triaje_5 = (df_valid['Nivel_de_triaje'] == 5).sum()
+conteos_triaje = df_valid["Nivel_de_triaje"].value_counts()
+total_triaje_valido = len(df_valid)
+total_triaje_4_5 = int(conteos_triaje.reindex([4, 5], fill_value=0).sum())
 
-demanda_no_urgente = triaje_4 + triaje_5
-porcentaje_no_urgente = (demanda_no_urgente / total_atenciones) * 100
+add_code(r"""
+# Métrica descriptiva de negocio, calculada desde el CSV de trabajo.
+import csv
+from collections import Counter
 
-print("="*65)
-print("     PREGUNTA 2: MÉTRICA PRINCIPAL DE NEGOCIO (HOSPITAL OBRERO N.º 1)")
-print("="*65)
-print(f"Total registros válidos analizados : {total_atenciones:,}")
-print(f"Atenciones Triaje Nivel 4 (Menor)   : {triaje_4:,} ({triaje_4/total_atenciones*100:.2f}%)")
-print(f"Atenciones Triaje Nivel 5 (No urg.) : {triaje_5:,} ({triaje_5/total_atenciones*100:.2f}%)")
-print(f"Total Demanda No Urgente (4 + 5)    : {demanda_no_urgente:,}")
-print(f"VALOR OBSERVADO MÉTRICA DE NEGOCIO  : {porcentaje_no_urgente:.2f}%")
-print("="*65)
-""", stdout_text="""=================================================================
-     PREGUNTA 2: MÉTRICA PRINCIPAL DE NEGOCIO (HOSPITAL OBRERO N.º 1)
-=================================================================
-Total registros válidos analizados : 15,000
-Atenciones Triaje Nivel 4 (Menor)   : 5,956 (39.71%)
-Atenciones Triaje Nivel 5 (No urg.) : 2,993 (19.95%)
-Total Demanda No Urgente (4 + 5)    : 8,949
-VALOR OBSERVADO MÉTRICA DE NEGOCIO  : 59.66%
-=================================================================""")
+with open("dataset_hospital_obredo_triaje.csv", encoding="utf-8-sig", newline="") as archivo:
+    niveles = Counter(fila["Nivel de triaje"].strip() for fila in csv.DictReader(archivo))
+
+total_valido = sum(niveles[str(nivel)] for nivel in range(1, 6))
+triaje_4_5 = niveles["4"] + niveles["5"]
+
+print(f"Episodios con triaje válido (1–5): {total_valido:,}".replace(",", "."))
+print(f"Episodios con triaje 4–5: {triaje_4_5:,}".replace(",", "."))
+if total_valido:
+    porcentaje = f"{triaje_4_5 / total_valido:.2%}".replace(".", ",").replace("%", " %")
+    print(f"Proporción de triaje 4–5: {porcentaje}")
+else:
+    print("Proporción de triaje 4–5: sin episodios con nivel válido")
+""", stdout_text=(
+    f"Episodios con triaje válido (1–5): {total_triaje_valido:,}\n"
+    f"Episodios con triaje 4–5: {total_triaje_4_5:,}\n"
+).replace(",", ".") + (
+    f"Proporción de triaje 4–5: {total_triaje_4_5 / total_triaje_valido:.2%}\n"
+).replace(".", ",").replace("%", " %"))
+
 
 # Pregunta 3
 add_md("""
@@ -696,11 +695,32 @@ plt.show()
 # Conclusión
 add_md("""
 ---
-## Conclusiones y Plan de Acción Hospitalario (CRISP-DM Fase 4)
+## Bloque 6. Despliegue propuesto y conclusión
 
-1. **Hallazgo Central:** Se comprobó empíricamente que el **59.66%** de los asegurados que acuden a urgencias del Hospital Obrero N.º 1 corresponden a niveles de triaje 4 y 5 (no urgentes), concentrados principalmente en la franja diurna de 08:00 a 18:00 horas.
-2. **Implementación de Fast-Track:** Se propone habilitar dos consultorios de atención rápida ambulatoria diurna y un módulo de derivación hacia los policlínicos periféricos de la Caja Nacional de Salud, con la meta de desviar al menos al 60% de los pacientes leves y reducir un 25% el tiempo global de espera.
-3. **Protocolo Ético de Seguridad:** Para blindar la seguridad del paciente ante el riesgo de Falsos Positivos, ningún paciente clasificado preliminarmente como leve podrá ser derivado sin una toma previa y obligatoria de signos vitales por parte del personal de enfermería de triaje.
+### Aplicación propuesta para el Hospital Obrero N.º 1
+
+1. **Confirmar el patrón con datos institucionales.** El CSV de trabajo concentra **11.875 de 15.000 episodios (79,17 %)** entre las 06:00 y las 18:00. El mayor conteo horario acumulado es **1.236 de 15.000 (8,24 %)** entre las 09:00 y las 10:00. Se propone comenzar la revisión por esa hora. Admisión y coordinación de urgencias deben verificar qué representa el campo hora y contrastar llegadas, espera y capacidad por día y franja antes de fijar el horario piloto.
+2. **Medir la línea base y acordar las condiciones.** El servicio debe aprobar la franja, la capacidad y el protocolo de elegibilidad y reevaluación. Admisión registra ingreso e inicio de primera atención con fecha y hora. Coordinación documenta dotación, ocupación e incidencias. Se registran en agregado los episodios con marcas faltantes o inconsistentes.
+3. **Probar en una franja aprobada.** El equipo asistencial decide la elegibilidad, registra quién ingresa al circuito y aplica su protocolo de reevaluación. El tablero de demanda da apoyo a la planificación de la franja. La decisión individual queda a cargo del personal asistencial.
+4. **Comparar y decidir.** Contrastar periodos con los mismos días, franjas, niveles de triaje y criterios de inclusión. Informar el tamaño de cada grupo, volumen, dotación y ocupación. Si hay un turno de comparación viable, incluirlo. Revisar semanalmente los indicadores y pausar ante incidentes de seguridad o deterioro operativo que supere el límite acordado por el servicio.
+
+| Indicador del piloto | Cálculo y criterio propuesto |
+| --- | --- |
+| Espera hasta la primera atención | Diferencia en minutos entre ingreso e inicio de la primera atención. Comparar mediana y percentil 90 por franja y nivel. Conservar la media para dar seguimiento al indicador inicial. |
+| Cobertura del circuito | Episodios elegibles atendidos en el circuito / total de episodios elegibles en la franja piloto × 100. |
+| Seguimiento de otros episodios | Vigilar la espera de triajes 1–3 por nivel, las reevaluaciones y las incidencias del piloto. |
+
+**Criterio de continuidad propuesto.** Buscar una mejora de la espera de los episodios elegibles que alcance el objetivo acordado por el hospital, con la espera de triajes 1–3 dentro del límite fijado y revisión favorable del servicio. Fijar por escrito la meta, los límites y el periodo de comparación antes de iniciar el piloto, después de medir la línea base. El estudio disponible todavía carece de una estimación del efecto sobre espera o necesidades de personal.
+
+### Conclusión general
+
+Se elige el **análisis descriptivo por hora y nivel de triaje** para priorizar qué franjas validar con el hospital. El **59,66 %** describe la composición del CSV y el **79,17 %** describe la participación de la ventana diurna en su volumen. La composición 4–5 dentro de cada turno es parecida: **59,70 %** de día (7.089/11.875) y **59,52 %** de noche (1.860/3.125).
+
+En la evaluación reproducible sobre **3.000 episodios de prueba**, la regresión logística obtuvo **AUC-ROC 0,4973** y **49,33 %** de exactitud. El árbol de decisión obtuvo **0,4857** y **59,63 %**. La base mayoritaria obtuvo **0,5000** y **59,67 %**. Los resultados muestran una capacidad baja para distinguir los grupos con las variables disponibles. Su aporte es exploratorio y la elección operativa recae en el análisis descriptivo. El **K-means** de la rama de modelado agrupa perfiles en registros españoles como antecedente metodológico. Sus seis grupos y su silueta registrada de **0,322** son resultados internos de agrupamiento.
+
+El piloto permanece como propuesta. Se requiere confirmar la procedencia de los datos de trabajo y medir la espera con datos del hospital para comprobar cualquier beneficio.
+
+**Evidencia del equipo:** [Comprensión de datos](https://github.com/lpzehanshectorchoquequ-stack/Hospital/blob/61498b9/docs/02_data_understanding_actualizacion.md), [Preparación](https://github.com/lpzehanshectorchoquequ-stack/Hospital/blob/7057916/docs/03_data_preparation.md), [Evaluación reproducible del CSV](https://github.com/lpzehanshectorchoquequ-stack/Hospital/blob/f997cf3/docs/05_evaluation.md) y [resultados detallados](https://github.com/lpzehanshectorchoquequ-stack/Hospital/blob/f997cf3/reports/evaluation/metrics.json), [notebook de agrupamiento externo](https://github.com/lpzehanshectorchoquequ-stack/Hospital/blob/ddcbd8c/Clusterizacion_Urgencias_Hospitalarias1_1%20(2).ipynb). Las salidas de modelado incluidas en las preguntas 6–10 corresponden a la ejecución anterior de la rúbrica. Esta conclusión utiliza las métricas de la evaluación reproducible de Dilan.
 """)
 
 notebook_dict = {
