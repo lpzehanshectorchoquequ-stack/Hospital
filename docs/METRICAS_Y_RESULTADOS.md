@@ -52,6 +52,6 @@ Las tasas sin denominador y AUC con una sola clase se registran como indefinidas
 
 Los tres modelos fijos se evaluaron en las mismas 3.000 filas: base mayoritaria, accuracy 59,67 % y AUC 0,5000; logística, 49,33 % y 0,4973; árbol, 59,63 % y 0,4857. Las probabilidades corresponden siempre a clase 1. La preparación se aprende solo con entrenamiento. Los ajustes adicionales de Hans usan validación cruzada sobre entrenamiento.
 
-El árbol ajustado alcanza AUC 0,5154, pero con umbral 0,5 predice clase 1 para todos y reconoce 0 de los 1.210 episodios de clase 0. No se elige un clasificador para derivación individual. La auditoría completa y las matrices están en `docs/05_evaluation.md` y `reports/evaluation/auditoria_hans.json`.
+El árbol ajustado alcanza AUC 0,5154, pero con umbral 0,5 predice clase 1 para todos y reconoce 0 de los 1.210 episodios de clase 0. No se elige un clasificador para derivación individual. La auditoría completa y las matrices están en `docs/05_evaluation.md` y `results/evaluation/auditoria_hans.json`.
 
 El análisis descriptivo y los perfiles exploratorios pueden orientar qué horarios estudiar con datos locales. No se midieron esperas, reducción de congestión, necesidades de personal ni resultados de un piloto. Los modelos no sustituyen la valoración del servicio asistencial.

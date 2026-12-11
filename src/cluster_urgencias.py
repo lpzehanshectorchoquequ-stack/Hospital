@@ -1,6 +1,6 @@
 """Clusterización original recuperada de la entrega del equipo (noviembre de 2026).
 
-Ejecutar: python -m src.cluster_urgencias --data RUTA_EXCEL --out reports/clustering
+Ejecutar: python -m src.cluster_urgencias --data RUTA_EXCEL --out results/clustering
 Se conserva el experimento de 80.000 filas. El triaje solo describe grupos después
 de entrenar; no define las distancias ni selecciona k. No se cargan cachés joblib.
 """
@@ -32,7 +32,7 @@ def sha(path):
 
 def run(data, out=None):
     """Lee el Excel completo y vuelve a entrenar, sin reutilizar resultados previos."""
-    data=Path(data); out=Path(out or Path(__file__).resolve().parents[1]/'reports/clustering')
+    data=Path(data); out=Path(out or Path(__file__).resolve().parents[1]/'results/clustering')
     if not data.is_file():
         raise FileNotFoundError('Falta el Excel español. Indica --data o URGENCIAS_XLSX en el notebook; consulta docs/CLUSTERIZACION_REPRODUCIBLE.md.')
     out.mkdir(exist_ok=True,parents=True)

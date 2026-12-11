@@ -10,8 +10,8 @@ from pathlib import Path
 import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[1]
-ENTRADA = RAIZ / "data" / "dataset_hospital_obredo_triaje.csv"
-SALIDA = RAIZ / "data" / "procesado"
+ENTRADA = RAIZ / "data" / "raw" / "dataset_hospital_obredo_triaje.csv"
+SALIDA = RAIZ / "data" / "processed"
 
 COLUMNAS = ["Nivel de triaje", "Edad", "Sexo", "Hora", "Día"]
 DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]

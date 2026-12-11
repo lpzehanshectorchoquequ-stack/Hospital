@@ -18,7 +18,7 @@ MODELING_COMMIT = '78c1bec22abff0d4263d2338e691ac6cdb048a4f'
 
 
 def auditar(informe, predicciones):
-    datos = pd.read_csv(ROOT / 'dataset_hospital_obredo_triaje.csv')
+    datos = pd.read_csv(ROOT / 'data/raw/dataset_hospital_obredo_triaje.csv')
     y = datos['Nivel de triaje'].isin([4, 5]).astype(int)
     train, test = train_test_split(np.arange(len(y)), test_size=.2, stratify=y, random_state=42)
     if not np.array_equal(predicciones['fila_original'].to_numpy(), test):
@@ -64,7 +64,7 @@ def main():
     informe = json.loads(Path(args.report).read_text(encoding='utf-8-sig'))
     predicciones = pd.read_csv(args.predictions, encoding='utf-8-sig')
     resultado = auditar(informe, predicciones)
-    destino = ROOT / 'reports/evaluation/auditoria_hans.json'
+    destino = ROOT / 'results/evaluation/auditoria_hans.json'
     destino.write_text(json.dumps(resultado, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('Verificados: mismas 3000 filas, etiquetas y metricas de cinco modelos.')
 

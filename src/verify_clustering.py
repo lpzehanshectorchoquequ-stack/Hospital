@@ -16,7 +16,7 @@ def main():
     parser.add_argument('--kernel',default='python3')
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[1]
-    path=root/'Clusterizacion_Urgencias_Hospitalarias.ipynb'
+    path=root/'notebooks/06_Clusterizacion.ipynb'
     notebook=nbformat.read(path,as_version=4)
     for cell in notebook.cells:
         if cell.cell_type=='code':
@@ -28,13 +28,13 @@ def main():
     client.execute()
     nbformat.validate(notebook)
     nbformat.write(notebook,path)
-    summary=json.loads((root/'reports/clustering/Resultados.json').read_text(encoding='utf-8'))
+    summary=json.loads((root/'results/clustering/Resultados.json').read_text(encoding='utf-8'))
     report={'notebook':path.name,'ejecutado_desde_kernel_nuevo':True,
             'sin_cache':True,'celdas_codigo':sum(c.cell_type=='code' for c in notebook.cells),
             'errores':0,'fuente_sha256':summary['signature']['sha256'],
             'train_n':summary['train_n'],'k':summary['k'],
             'comprobaciones':summary['comprobaciones']}
-    (root/'reports/clustering/verificacion_notebook.json').write_text(
+    (root/'results/clustering/verificacion_notebook.json').write_text(
         json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False),flush=True)
 

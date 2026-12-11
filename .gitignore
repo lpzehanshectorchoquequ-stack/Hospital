@@ -6,8 +6,12 @@ __pycache__/
 *.py[cod]
 
 # Artefacto regenerable de clusterización; se versionan métricas y perfiles agregados.
-reports/clustering/Modelo_Clusterizacion.joblib
+results/clustering/Modelo_Clusterizacion.joblib
 # Datos pesados y modelos (no se suben)
 *.xlsx
 *.joblib
 work/
+.venv/
+.ipynb_checkpoints/
+# Las predicciones por fila se regeneran localmente; la entrega publica agregados.
+results/modeling/predicciones_test.csv

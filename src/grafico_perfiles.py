@@ -1,8 +1,8 @@
 """Gráfico simplificado de los seis grupos del K-means (agrupamiento, no clasificación).
 
-Lee reports/clustering/perfiles_80000.csv, la tabla de perfiles del experimento comprobado
+Lee results/clustering/perfiles_80000.csv, la tabla de perfiles del experimento comprobado
 (entrenamiento con 80.000 filas del Excel español, grupos asignados a 1.048.087 filas válidas).
-Genera reports/clustering/perfiles_simple.png y perfiles_simple.csv.
+Genera results/clustering/perfiles_simple.png y perfiles_simple.csv.
 
 Ejecutar desde la raíz del repositorio:  python -m src.grafico_perfiles
 """
@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[1]
-CARPETA = RAIZ / "reports" / "clustering"
+CARPETA = RAIZ / "results" / "clustering"
 
 
 def coma(x, dec=1):

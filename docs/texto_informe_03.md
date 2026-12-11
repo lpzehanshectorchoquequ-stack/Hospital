@@ -22,7 +22,7 @@ Fuente: `docs/02_data_understanding_actualizacion.md` en `feat/data-understandin
 
 ## Preparación de los datos (Kathlen)
 
-La fuente de esta fase es el mismo CSV de 15.000 episodios. En esta rama, `data/dataset_hospital_obredo_triaje.csv` y `dataset_hospital_obredo_triaje.csv` tienen los mismos valores. El hash de bytes puede cambiar con los finales de línea; los conteos no.
+La fuente de esta fase es el mismo CSV de 15.000 episodios. En esta rama, `data/raw/dataset_hospital_obredo_triaje.csv` y `dataset_hospital_obredo_triaje.csv` tienen los mismos valores. El hash de bytes puede cambiar con los finales de línea; los conteos no.
 
 No hay valores vacíos. El triaje está entre 1 y 5, la edad entre 0 y 89 años, la hora en HH:MM, y el sexo y el día dentro de sus categorías. No se elimina ninguna fila y no se imputa. Hay 23 filas idénticas a una fila anterior; se conservan.
 

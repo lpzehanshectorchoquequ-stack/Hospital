@@ -45,8 +45,8 @@ CONFIG = {
     "scoring": "roc_auc",
     "permutaciones": 30,
     # Ruta relativa a la raíz del repo; se puede cambiar con la variable URGENCIAS_CSV.
-    "fuente": os.environ.get("URGENCIAS_CSV", "dataset_hospital_obredo_triaje.csv"),
-    "salida": "reports/modeling",
+    "fuente": os.environ.get("URGENCIAS_CSV", "data/raw/dataset_hospital_obredo_triaje.csv"),
+    "salida": "results/modeling",
     # Parámetros fijados antes de mirar test (los mismos que usa Dilan en su evaluación).
     "parametros_fijos": {
         "regresion_logistica": {"C": 1.0, "class_weight": "balanced", "max_iter": 1000},

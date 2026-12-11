@@ -18,7 +18,7 @@ from data_preparation import (  # noqa: E402
     validar,
 )
 
-ENTRADA = RAIZ / "data" / "dataset_hospital_obredo_triaje.csv"
+ENTRADA = RAIZ / "data" / "raw" / "dataset_hospital_obredo_triaje.csv"
 
 
 def fila(triaje=4, edad=30, sexo="Mujer", hora="08:15", dia="Lunes"):

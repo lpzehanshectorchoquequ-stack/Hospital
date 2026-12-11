@@ -1,0 +1,15 @@
+{
+  "csv": {
+    "ruta": "data/raw/dataset_hospital_obredo_triaje.csv",
+    "sha256_bytes": "7831ba8f696d9fec4a09db223574c8a5e2a003b0e1b2919f79d846fdfc6bb567",
+    "sha256_lf": "a48d03f7e62632485c981fc4bfeca9f8b8b50c345c521ed5ec90952226a4dde1",
+    "filas": 15000,
+    "variables": 5,
+    "copias_duplicadas_retiradas_tras_comprobar_igualdad": true
+  },
+  "excel": {
+    "ruta_configurable": "URGENCIAS_XLSX",
+    "incluido_en_git": false,
+    "sha256": "c390a996e4595ec04146a9ed676ddf7365e9bc48ac5272c909a9fd85d13223ea"
+  }
+}

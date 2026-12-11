@@ -8,7 +8,7 @@ import pandas as pd
 
 from src import modeling as M
 
-# Valores publicados por Dilan en feat/model-evaluation (reports/evaluation/metrics.json).
+# Valores publicados por Dilan en feat/model-evaluation (results/evaluation/metrics.json).
 INDICES_TEST_DILAN = "c612a2ca2cd240a6"          # primeros 16 caracteres del SHA-256
 SHA_CSV_CRLF_DILAN = "7831ba8f696d9fec"          # el CSV con finales de línea de Windows
 DILAN = {"regresion_logistica": (0.4933, 0.4973), "arbol_decision": (0.5963, 0.4857),
@@ -61,10 +61,10 @@ class PruebasModelado(unittest.TestCase):
         for modelo in self.res["modelos_fijos"].values():
             self.assertEqual(list(modelo.classes_), [0, 1])
 
-    @unittest.skipUnless((M.RAIZ / "data" / "procesado" / "entradas_modelo.csv").exists(),
+    @unittest.skipUnless((M.RAIZ / "data" / "processed" / "entradas_modelo.csv").exists(),
                          "Se activa cuando la preparación de Kathlen esté en develop.")
     def test_entradas_y_objetivo_coinciden_con_la_preparacion_de_kathlen(self):
-        carpeta = M.RAIZ / "data" / "procesado"
+        carpeta = M.RAIZ / "data" / "processed"
         entradas = pd.read_csv(carpeta / "entradas_modelo.csv")
         objetivo = pd.read_csv(carpeta / "y_triaje.csv")["Objetivo_Triaje_45"]
         self.assertEqual(list(entradas.columns), M.ENTRADAS)

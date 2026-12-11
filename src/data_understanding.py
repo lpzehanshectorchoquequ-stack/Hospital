@@ -168,7 +168,7 @@ def ejecutar(entrada, salida):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True, type=Path, help="CSV con las cinco columnas verificadas")
-    parser.add_argument("--output", type=Path, default=Path("reports/eda"))
+    parser.add_argument("--output", type=Path, default=Path("results/eda"))
     args = parser.parse_args()
     calidad, _ = ejecutar(args.input, args.output)
     print(json.dumps(calidad, ensure_ascii=False, indent=2))

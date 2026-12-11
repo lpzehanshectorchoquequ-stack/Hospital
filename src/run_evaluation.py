@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    archivo = ROOT / 'dataset_hospital_obredo_triaje.csv'
+    archivo = ROOT / 'data/raw/dataset_hospital_obredo_triaje.csv'
     df = pd.read_csv(archivo)
     requeridas = ['Nivel de triaje', 'Edad', 'Sexo', 'Hora', 'Día']
     if df[requeridas].isna().any().any():
@@ -67,7 +67,7 @@ def main():
                     'pandas': pd.__version__, 'scikit_learn': sklearn.__version__},
         'resultados': resultados,
     }
-    destino = ROOT / 'reports/evaluation'
+    destino = ROOT / 'results/evaluation'
     destino.mkdir(parents=True, exist_ok=True)
     (destino / 'metrics.json').write_text(json.dumps(informe, indent=2, ensure_ascii=False,
                                                    allow_nan=False) + '\n', encoding='utf-8')
