@@ -15,6 +15,20 @@ SALIDA = RAIZ / "data" / "procesado"
 
 COLUMNAS = ["Nivel de triaje", "Edad", "Sexo", "Hora", "Día"]
 DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+# Entradas que ve el modelo, todavía sin escalar y sin codificar.
+COLUMNAS_ENTRADA = ["Edad", "Hora_num", "Sexo", "Día"]
+# Matriz explícita. Mujer y lunes son la referencia y no tienen columna.
+COLUMNAS_X = [
+    "Edad",
+    "Hora_num",
+    "Sexo_Hombre",
+    "Dia_Martes",
+    "Dia_Miercoles",
+    "Dia_Jueves",
+    "Dia_Viernes",
+    "Dia_Sabado",
+    "Dia_Domingo",
+]
 
 
 def cargar(ruta):
@@ -95,9 +109,40 @@ def preparar(datos):
     return episodios, variables, objetivo, control
 
 
+def comprobar(datos, episodios, variables, objetivo):
+    """Revisa que la preparación no borre filas, no cuele el triaje ni escale."""
+    errores = []
+    if len(episodios) != len(datos) or len(variables) != len(datos) or len(objetivo) != len(datos):
+        errores.append("La salida no tiene las mismas filas que la entrada.")
+    if list(variables.columns) != COLUMNAS_X:
+        errores.append("Las columnas de X cambiaron: " + ", ".join(map(str, variables.columns)))
+    if any("triaje" in columna.lower() or "objetivo" in columna.lower() for columna in variables.columns):
+        errores.append("X incluye el triaje o el objetivo.")
+
+    edad = datos["Edad"].reset_index(drop=True)
+    hora = pd.to_datetime(datos["Hora"], format="%H:%M").dt.hour.astype(int).reset_index(drop=True)
+    if not variables["Edad"].reset_index(drop=True).equals(edad):
+        errores.append("La edad de X no es la edad original.")
+    if not variables["Hora_num"].reset_index(drop=True).equals(hora):
+        errores.append("Hora_num no es la hora entera.")
+    esperado = datos["Nivel de triaje"].isin([4, 5]).astype(int).reset_index(drop=True)
+    if not objetivo.reset_index(drop=True).astype(int).equals(esperado):
+        errores.append("El objetivo no marca solo los triajes 4 y 5.")
+
+    referencia = datos["Sexo"].reset_index(drop=True).eq("Mujer") & datos["Día"].reset_index(drop=True).eq("Lunes")
+    indicadoras = [columna for columna in COLUMNAS_X if columna not in ("Edad", "Hora_num")]
+    if referencia.any() and int(variables.loc[referencia.to_numpy(), indicadoras].to_numpy().sum()) != 0:
+        errores.append("Mujer y lunes no quedan en cero.")
+    if len(variables) > 2 and abs(float(variables["Edad"].mean())) < 1 and abs(float(variables["Edad"].std()) - 1) < 0.05:
+        errores.append("La edad parece estandarizada. Esta fase no escala.")
+    if errores:
+        raise ValueError(" ".join(errores))
+
+
 def guardar(episodios, variables, objetivo, control, carpeta):
     carpeta.mkdir(parents=True, exist_ok=True)
     episodios.to_csv(carpeta / "episodios_preparados.csv", index=False, encoding="utf-8")
+    episodios[COLUMNAS_ENTRADA].to_csv(carpeta / "entradas_modelo.csv", index=False, encoding="utf-8")
     variables.to_csv(carpeta / "X_triaje.csv", index=False, encoding="utf-8")
     objetivo.to_frame(name="Objetivo_Triaje_45").to_csv(
         carpeta / "y_triaje.csv", index=False, encoding="utf-8"
@@ -119,8 +164,10 @@ def guardar(episodios, variables, objetivo, control, carpeta):
             "Objetivo 0 (triaje 1, 2 o 3): " + str(control["objetivo_0"]),
             "Referencia de las variables indicadoras: Sexo = Mujer, Día = Lunes",
             "Columnas de X: " + ", ".join(control["columnas_X"]),
+            "Entradas sin codificar: " + ", ".join(COLUMNAS_ENTRADA),
             "El nivel de triaje queda fuera de X. Solo se usa para armar el objetivo.",
             "Edad y Hora_num quedan sin escalar. El escalado va dentro del entrenamiento.",
+            "Referencia fija de X_triaje.csv: Mujer y lunes. No usar esta matriz mezclada con el Excel español.",
         ]
     )
     (carpeta / "reporte_preparacion.txt").write_text(texto + "\n", encoding="utf-8")
@@ -128,7 +175,9 @@ def guardar(episodios, variables, objetivo, control, carpeta):
 
 
 def main():
-    episodios, variables, objetivo, control = preparar(cargar(ENTRADA))
+    datos = cargar(ENTRADA)
+    episodios, variables, objetivo, control = preparar(datos)
+    comprobar(datos, episodios, variables, objetivo)
     print(guardar(episodios, variables, objetivo, control, SALIDA))
 
 

@@ -36,10 +36,14 @@ Archivos de esta contribución, ya en la rama:
 | `notebooks/03_Data_Preparation.ipynb` | Llama a ese módulo desde la raíz del repositorio. |
 | `data/dataset_hospital_obredo_triaje.csv` | Copia de trabajo. 15.000 filas y las cinco columnas originales. |
 | `data/procesado/episodios_preparados.csv` | Filas originales más `Hora_num` y `Objetivo_Triaje_45`. |
-| `data/procesado/X_triaje.csv` | Matriz de entrada. No incluye el nivel de triaje ni el objetivo. |
+| `data/procesado/entradas_modelo.csv` | Edad, Hora_num, Sexo y Día, sin escalar y sin codificar. Es la entrada que debe ir al pipeline. |
+| `data/procesado/X_triaje.csv` | Misma información ya codificada. Referencia fija: Mujer y lunes. No incluye el nivel de triaje ni el objetivo. |
 | `data/procesado/y_triaje.csv` | Una columna, `Objetivo_Triaje_45`. |
 | `data/procesado/reporte_preparacion.txt` | Conteos de la corrida. |
 | `docs/03_data_preparation.md` | Este documento. |
+| `docs/texto_informe_03.md` | Texto de esta fase para pegar en el informe cuando esté el formato V3-0. No reemplaza el informe del equipo. |
+| `tests/test_data_preparation.py` | Comprueba filas, rangos, objetivo, referencia y que la edad no esté escalada. |
+| `presentacion/Diapositiva_preparacion_Kathlen.pptx` | Una lámina: controles, transformaciones y objetivo. |
 
 No se publican identificadores de persona. El CSV no los trae. Las salidas repiten edad, sexo, hora y día, que ya estaban en la fuente, y no agregan nombre, documento ni diagnóstico.
 
@@ -114,22 +118,46 @@ La comprensión de los datos informa la calidad: en este archivo no hay vacíos 
 
 ## E. Commits
 
-Sobre `main`, con la identidad de Kathlen Escalante:
+Con la identidad de Kathlen Escalante:
 
-1. `feat: preparar episodios de triaje del Hospital Obrero` — script, cuaderno, copia del CSV, salidas y la primera versión de este documento. Commit `16b0a12`.
-2. `docs: documentar la preparacion de datos y sus limites` — esta versión del documento, alineada con los apartados que pedía la guía de trabajo.
+1. `feat: preparar episodios de triaje del Hospital Obrero` — `16b0a12`.
+2. `docs: documentar la preparacion de datos y sus limites` — `7057916`.
+3. Merge de `origin/develop` en esta rama — `101bdf2` (10 dic 2026).
+4. Commits posteriores: pruebas, `entradas_modelo.csv`, acuerdo de columnas, diapositiva y textos para el informe.
 
-No hay un commit de pruebas: esta fase no agregó `tests/`. La verificación es la que hace el propio script al leer el CSV y el reporte que escribe.
+La verificación son las pruebas en `tests/test_data_preparation.py` y el reporte que escribe el script.
 
 ## F. Pull request
 
-No está abierto. La guía pedía origen `feat/data-preparation` y destino `develop`. `develop` apareció después y no es ancestro de esta rama. Abrir ese pull request ahora mostraría el historial importado junto con esta preparación.
+Esta rama ya incluye `develop` (`f8521d3`) por merge. El pull request hacia `develop` agrega solo la preparación.
 
-Si el equipo primero acuerda cómo unir las historias, el título previsto es:
+Título:
 
 `feat: preparar episodios de triaje sin filtrar el objetivo`
 
-El cuerpo debe decir que la fase es preparación de datos, que X no incluye el nivel de triaje, que se conservan 23 filas repetidas, que no hay partición ni escalado, y que la corrida reproduce 8.949 objetivos 1 y 6.051 objetivos 0.
+El cuerpo dice que la fase es preparación de datos, que X no incluye el nivel de triaje, que se conservan 23 filas repetidas, que no hay partición ni escalado, y que la corrida reproduce 8.949 objetivos 1 y 6.051 objetivos 0. También separa este CSV del Excel español de la rama de modelado y se alinea con Nazareth (`61498b9`) y Marco (`61f5592`).
+
+## I. Alineación del 10 de diciembre de 2026
+
+Orden del equipo: Nazareth y Marco primero; Kathlen después.
+
+- Nazareth, `feat/data-understanding` (`61498b9`), PR #2 abierto: CSV de 15.000 episodios, 59,66 % de triaje 4–5, día 79,17 % / noche 20,83 %, composición 4–5 59,70 % y 59,52 %. Esta rama reproduce esos conteos sobre el mismo CSV.
+- Marco, `feat/business-guide` (`61f5592`), sin PR todavía: portada con los cinco integrantes y el docente, objetivo inicial de espera, métrica de negocio distinta de las métricas del modelo, y piloto propuesto sin inventar reducción de espera.
+- Los textos listos para el informe están en `docs/texto_informe_03.md`. El formato V3-0 no está en el repositorio; no se inventa aquí.
+
+Esta preparación no imputa edades ni limpia tildes: el CSV de trabajo no lo necesita. Si un texto antiguo de la rúbrica describe otra limpieza, no se aplica a estas 15.000 filas.
+
+## H. Acuerdo de entradas, revisado el 8 de diciembre de 2026 y confirmado el 10
+
+Se leyeron `feat/modeling` (`ddcbd8c`, cuaderno `Modelado_Triaje_RegLogistica_ArbolDecision.ipynb`) y `feat/model-evaluation` (`3fe5dcf`, `src/run_evaluation.py`). No se modificó el código de Hans ni el de Dilan.
+
+Hay dos poblaciones. No se mezclan en una sola matriz ni en una sola cifra.
+
+**CSV de 15.000 episodios.** Lo usa esta fase y la evaluación de Dilan. Antes del pipeline, las columnas son `Edad`, `Hora_num`, `Sexo` y `Día`. El objetivo es `Objetivo_Triaje_45`: 1 si el triaje es 4 o 5, y 0 si es 1, 2 o 3. El nivel de triaje no entra. Dilan rearma esas columnas y ajusta `StandardScaler` y `OneHotEncoder` solo con las 12.000 filas de entrenamiento. Esta fase no le entrega la edad ya escalada.
+
+`X_triaje.csv` deja escrita una codificación con referencia fija: Mujer y lunes. Dilan, en cambio, usa `drop='first'` sin lista de categorías, así que el orden alfabético deja fuera Hombre y domingo. Las columnas no se comparan una a una. Las filas y el objetivo sí son los mismos. Para un pipeline nuevo, la referencia debe fijarse en el código: categorías `Mujer, Hombre` y lunes a domingo, con `drop='first'`, ajustado solo en entrenamiento.
+
+**Excel español de Hans.** No es este CSV. La regresión logística usa `edad`, `hora_sin`, `hora_cos` y `sexo`. El árbol usa `edad`, `hora` y `sexo`. El día no entra. El escalado y el One-Hot van dentro del pipeline y se ajustan con el entrenamiento. El objetivo también vale 1 en triaje 4 o 5. Esas métricas no se informan como si fueran de las 15.000 filas.
 
 ## G. Defensa
 
