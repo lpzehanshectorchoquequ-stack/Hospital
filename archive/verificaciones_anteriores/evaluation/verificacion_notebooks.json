@@ -1,0 +1,122 @@
+[
+  {
+    "archivo": "notebooks/05_Model_Evaluation.ipynb",
+    "celdas_codigo_ejecutadas": 1,
+    "errores": [],
+    "errores_seccion_dilan": []
+  },
+  {
+    "archivo": "h3_03_evaluacion1_grupal_proyecto_crisp.ipynb",
+    "celdas_codigo_ejecutadas": 11,
+    "errores": [
+      {
+        "celda": 3,
+        "tipo": "NameError",
+        "mensaje": "name 'df_valid' is not defined"
+      },
+      {
+        "celda": 6,
+        "tipo": "NameError",
+        "mensaje": "name 'df_valid' is not defined"
+      },
+      {
+        "celda": 8,
+        "tipo": "NameError",
+        "mensaje": "name 'plt' is not defined"
+      },
+      {
+        "celda": 9,
+        "tipo": "NameError",
+        "mensaje": "name 'plt' is not defined"
+      },
+      {
+        "celda": 12,
+        "tipo": "NameError",
+        "mensaje": "name 'X' is not defined"
+      },
+      {
+        "celda": 14,
+        "tipo": "NameError",
+        "mensaje": "name 'coef_df' is not defined"
+      },
+      {
+        "celda": 16,
+        "tipo": "NameError",
+        "mensaje": "name 'accuracy_score' is not defined"
+      },
+      {
+        "celda": 17,
+        "tipo": "NameError",
+        "mensaje": "name 'plt' is not defined"
+      },
+      {
+        "celda": 19,
+        "tipo": "NameError",
+        "mensaje": "name 'plt' is not defined"
+      },
+      {
+        "celda": 20,
+        "tipo": "NameError",
+        "mensaje": "name 'plt' is not defined"
+      }
+    ],
+    "errores_seccion_dilan": []
+  },
+  {
+    "archivo": "h3_03_evaluacion1_grupal_proyecto_crisp/h3_03_evaluacion1_grupal_proyecto_crisp.ipynb",
+    "celdas_codigo_ejecutadas": 11,
+    "errores": [
+      {
+        "celda": 3,
+        "tipo": "NameError",
+        "mensaje": "name 'df_valid' is not defined"
+      },
+      {
+        "celda": 6,
+        "tipo": "NameError",
+        "mensaje": "name 'df_valid' is not defined"
+      },
+      {
+        "celda": 8,
+        "tipo": "NameError",
+        "mensaje": "name 'plt' is not defined"
+      },
+      {
+        "celda": 9,
+        "tipo": "NameError",
+        "mensaje": "name 'plt' is not defined"
+      },
+      {
+        "celda": 12,
+        "tipo": "NameError",
+        "mensaje": "name 'X' is not defined"
+      },
+      {
+        "celda": 14,
+        "tipo": "NameError",
+        "mensaje": "name 'coef_df' is not defined"
+      },
+      {
+        "celda": 16,
+        "tipo": "NameError",
+        "mensaje": "name 'accuracy_score' is not defined"
+      },
+      {
+        "celda": 17,
+        "tipo": "NameError",
+        "mensaje": "name 'plt' is not defined"
+      },
+      {
+        "celda": 19,
+        "tipo": "NameError",
+        "mensaje": "name 'plt' is not defined"
+      },
+      {
+        "celda": 20,
+        "tipo": "NameError",
+        "mensaje": "name 'plt' is not defined"
+      }
+    ],
+    "errores_seccion_dilan": []
+  }
+]

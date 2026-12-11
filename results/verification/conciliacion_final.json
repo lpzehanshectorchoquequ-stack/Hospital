@@ -1,0 +1,14 @@
+{
+  "fuentes_separadas": true,
+  "csv_episodios": 15000,
+  "csv_triaje45": 8949,
+  "test_comun": 3000,
+  "clasificacion_auditada": true,
+  "excel_episodios_validos": 1048087,
+  "cluster_train_n": 80000,
+  "k": 6,
+  "silhouette": 0.32171422243118286,
+  "fuente_excel_sha256": "c390a996e4595ec04146a9ed676ddf7365e9bc48ac5272c909a9fd85d13223ea",
+  "decision": "Ningun clasificador adecuado para derivacion individual; analisis descriptivo y perfiles exploratorios para planificacion.",
+  "beneficios_de_espera_medidos": false
+}

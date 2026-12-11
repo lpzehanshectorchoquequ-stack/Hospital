@@ -1,0 +1,28 @@
+{
+  "configuracion": {
+    "version": "3.0",
+    "seed": 42,
+    "train_n": 80000,
+    "silhouette_n": 2500,
+    "k": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "age_range": [
+      0,
+      120
+    ],
+    "sex_weight": 0.5
+  },
+  "codigo_sha256": "70c4048787aaf8095800df4d6d0c25fde235114abf11d0d82e6de39484e8ee94",
+  "coincide_con_experimento_original": true,
+  "train_n": 80000,
+  "n": 1048087,
+  "silhouette": 0.32171422243118286,
+  "stability_ari": 0.53761588594067,
+  "sex_sensitivity_ari": 0.8295797361830582,
+  "notebooks_general_y_clusterizacion_ejecutados_sin_cache": true
+}

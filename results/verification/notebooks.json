@@ -1,0 +1,51 @@
+[
+  {
+    "notebook": "notebooks/00_Proyecto_Final.ipynb",
+    "kernel_nuevo": true,
+    "celdas_codigo": 7,
+    "errores": 0,
+    "duracion_segundos": 342.72
+  },
+  {
+    "notebook": "notebooks/01_Analisis_Descriptivo_Triaje.ipynb",
+    "kernel_nuevo": true,
+    "celdas_codigo": 6,
+    "errores": 0,
+    "duracion_segundos": 30.14
+  },
+  {
+    "notebook": "notebooks/02_Analisis_Horarios_Franjas.ipynb",
+    "kernel_nuevo": true,
+    "celdas_codigo": 6,
+    "errores": 0,
+    "duracion_segundos": 32.53
+  },
+  {
+    "notebook": "notebooks/03_Data_Preparation.ipynb",
+    "kernel_nuevo": true,
+    "celdas_codigo": 1,
+    "errores": 0,
+    "duracion_segundos": 25.8
+  },
+  {
+    "notebook": "notebooks/04_Modeling.ipynb",
+    "kernel_nuevo": true,
+    "celdas_codigo": 6,
+    "errores": 0,
+    "duracion_segundos": 71.19
+  },
+  {
+    "notebook": "notebooks/05_Model_Evaluation.ipynb",
+    "kernel_nuevo": true,
+    "celdas_codigo": 1,
+    "errores": 0,
+    "duracion_segundos": 34.83
+  },
+  {
+    "notebook": "notebooks/06_Clusterizacion.ipynb",
+    "kernel_nuevo": true,
+    "celdas_codigo": 7,
+    "errores": 0,
+    "duracion_segundos": 321.53
+  }
+]

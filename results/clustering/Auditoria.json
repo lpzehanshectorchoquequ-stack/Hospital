@@ -1,0 +1,81 @@
+{
+  "filas_originales": 1048575,
+  "columnas": [
+    "Fecha de atención",
+    "Día de la semana",
+    "Hora",
+    "Nivel de triaje",
+    "Zona Básica de Salud",
+    "Ámbito de procedencia",
+    "Hospital",
+    "Área",
+    "Provincia",
+    "Edad",
+    "Sexo"
+  ],
+  "tipos": {
+    "Fecha de atención": "object",
+    "Día de la semana": "object",
+    "Hora": "object",
+    "Nivel de triaje": "object",
+    "Zona Básica de Salud": "object",
+    "Ámbito de procedencia": "object",
+    "Hospital": "object",
+    "Área": "object",
+    "Provincia": "object",
+    "Edad": "float64",
+    "Sexo": "object"
+  },
+  "nulos_por_columna": {
+    "Fecha de atención": 0,
+    "Día de la semana": 0,
+    "Hora": 0,
+    "Nivel de triaje": 0,
+    "Zona Básica de Salud": 48063,
+    "Ámbito de procedencia": 48063,
+    "Hospital": 0,
+    "Área": 0,
+    "Provincia": 0,
+    "Edad": 488,
+    "Sexo": 488
+  },
+  "duplicados_exactos": 0,
+  "filas_vacias": 0,
+  "edades_invalidas": 488,
+  "edades_mayores_100_validas": 1250,
+  "horas_invalidas": 0,
+  "fechas_invalidas": 0,
+  "triajes_invalidos": 46809,
+  "fechas_min": "2025-01-01 00:00:00",
+  "fechas_max": "2026-07-31 00:00:00",
+  "excluidos": 488,
+  "sexo": {
+    "Mujer": 554034,
+    "Hombre": 494053,
+    "Desconocido": 488
+  },
+  "edad_cuantiles": {
+    "0.0": 0.0,
+    "0.01": 0.0,
+    "0.25": 27.0,
+    "0.5": 53.0,
+    "0.75": 74.0,
+    "0.99": 96.0,
+    "1.0": 111.0
+  },
+  "muestreo": {
+    "metodo": "Aleatorio simple sin reemplazo; todas las filas válidas tienen igual probabilidad",
+    "n_entrenamiento": 80000,
+    "desviacion_sexo_pp": {
+      "Mujer": 0.15604861285369864,
+      "Hombre": -0.1560486128537042
+    },
+    "desviacion_triaje_pp": {
+      "4.0": 0.04068241237620285,
+      "3.0": 0.14665988407944752,
+      "2.0": -0.08510571407654849,
+      "5.0": -0.09471050991303326,
+      "1.0": -0.007526072466072092
+    }
+  }
+}
