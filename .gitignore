@@ -1,5 +1,10 @@
+<<<<<<< HEAD
 ﻿data/
 *.xlsx
 work/
 outputs/
 *.joblib
+=======
+# Documentación y contexto
+CONTEXTO_ANTIGRAVITY_HIPERMAXI.md
+>>>>>>> origin/develop
