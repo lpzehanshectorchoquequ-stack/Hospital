@@ -1,10 +1,11 @@
-<<<<<<< HEAD
-﻿data/
-*.xlsx
-work/
-outputs/
-*.joblib
-=======
 # Documentación y contexto
 CONTEXTO_ANTIGRAVITY_HIPERMAXI.md
->>>>>>> origin/develop
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+
+# Datos pesados y modelos (no se suben)
+*.xlsx
+*.joblib
+work/
