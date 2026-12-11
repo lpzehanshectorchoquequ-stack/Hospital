@@ -1,9 +1,10 @@
 {
-  "notebook": "Clusterizacion_Urgencias_Hospitalarias.ipynb",
-  "ejecutado_desde_kernel_nuevo": true,
-  "sin_cache": true,
+  "notebook": "notebooks/06_Clusterizacion.ipynb",
+  "kernel_nuevo": true,
   "celdas_codigo": 7,
   "errores": 0,
+  "duracion_segundos": 321.53,
+  "sin_cache": true,
   "fuente_sha256": "c390a996e4595ec04146a9ed676ddf7365e9bc48ac5272c909a9fd85d13223ea",
   "train_n": 80000,
   "k": 6,
