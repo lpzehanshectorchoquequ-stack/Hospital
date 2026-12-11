@@ -1,0 +1,137 @@
+{
+  "fuente": "dataset_hospital_obredo_triaje.csv",
+  "sha256": "7831ba8f696d9fec4a09db223574c8a5e2a003b0e1b2919f79d846fdfc6bb567",
+  "seed": 42,
+  "n_train": 12000,
+  "n_test": 3000,
+  "sha256_indices_test": "c612a2ca2cd240a644fc58b9a40f537fcd0fa868e7ae0ffa71edb4cf38e4d2b8",
+  "parametros": {
+    "logistica": {
+      "class_weight": "balanced",
+      "max_iter": 1000
+    },
+    "arbol": {
+      "max_depth": 3,
+      "min_samples_leaf": 20
+    }
+  },
+  "entorno": {
+    "python": "3.12.0",
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.9.0"
+  },
+  "resultados": {
+    "base_mayoritaria": {
+      "n": 3000,
+      "umbral": 0.5,
+      "accuracy": 0.5966666666666667,
+      "balanced_accuracy": 0.5,
+      "auc_roc": 0.5,
+      "matriz_confusion": [
+        [
+          0,
+          1210
+        ],
+        [
+          0,
+          1790
+        ]
+      ],
+      "tn": 0,
+      "fp": 1210,
+      "fn": 0,
+      "tp": 1790,
+      "tasa_fp": 1.0,
+      "tasa_fn": 0.0,
+      "por_clase": {
+        "0": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "soporte": 1210
+        },
+        "1": {
+          "precision": 0.5966666666666667,
+          "recall": 1.0,
+          "f1": 0.7473903966597077,
+          "soporte": 1790
+        }
+      }
+    },
+    "regresion_logistica": {
+      "n": 3000,
+      "umbral": 0.5,
+      "accuracy": 0.49333333333333335,
+      "balanced_accuracy": 0.4933422595687705,
+      "auc_roc": 0.4973103559721132,
+      "matriz_confusion": [
+        [
+          597,
+          613
+        ],
+        [
+          907,
+          883
+        ]
+      ],
+      "tn": 597,
+      "fp": 613,
+      "fn": 907,
+      "tp": 883,
+      "tasa_fp": 0.5066115702479339,
+      "tasa_fn": 0.5067039106145251,
+      "por_clase": {
+        "0": {
+          "precision": 0.39694148936170215,
+          "recall": 0.4933884297520661,
+          "f1": 0.43994104642593956,
+          "soporte": 1210
+        },
+        "1": {
+          "precision": 0.5902406417112299,
+          "recall": 0.49329608938547487,
+          "f1": 0.5374315276932441,
+          "soporte": 1790
+        }
+      }
+    },
+    "arbol_decision": {
+      "n": 3000,
+      "umbral": 0.5,
+      "accuracy": 0.5963333333333334,
+      "balanced_accuracy": 0.501193499238192,
+      "auc_roc": 0.4856964772150145,
+      "matriz_confusion": [
+        [
+          11,
+          1199
+        ],
+        [
+          12,
+          1778
+        ]
+      ],
+      "tn": 11,
+      "fp": 1199,
+      "fn": 12,
+      "tp": 1778,
+      "tasa_fp": 0.990909090909091,
+      "tasa_fn": 0.0067039106145251395,
+      "por_clase": {
+        "0": {
+          "precision": 0.4782608695652174,
+          "recall": 0.00909090909090909,
+          "f1": 0.017842660178426603,
+          "soporte": 1210
+        },
+        "1": {
+          "precision": 0.5972455492106147,
+          "recall": 0.9932960893854749,
+          "f1": 0.7459618208516887,
+          "soporte": 1790
+        }
+      }
+    }
+  }
+}

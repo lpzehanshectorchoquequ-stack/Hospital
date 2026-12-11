@@ -1,0 +1,21 @@
+{
+  "fecha": "2026-12-04",
+  "python": "3.13.15",
+  "sha256_entrada": "7831ba8f696d9fec4a09db223574c8a5e2a003b0e1b2919f79d846fdfc6bb567",
+  "pruebas_unitarias_aprobadas": 4,
+  "conciliacion_totales_y_porcentajes": true,
+  "entrada_sin_modificar": true,
+  "notebooks": {
+    "01_Analisis_Descriptivo_Triaje.ipynb": {
+      "celdas_ejecutadas": 6,
+      "errores_de_celda": 0
+    },
+    "02_Analisis_Horarios_Franjas.ipynb": {
+      "celdas_ejecutadas": 6,
+      "errores_de_celda": 0
+    }
+  },
+  "csv_agregados": 10,
+  "graficos": 6,
+  "revision_visual_seis_graficos": true
+}

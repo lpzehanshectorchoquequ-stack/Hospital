@@ -1,6 +1,6 @@
 {
-  "python.defaultInterpreterPath": "C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
   "python.analysis.extraPaths": [
-    "C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages"
+    "${workspaceFolder}"
   ]
 }

@@ -1,0 +1,216 @@
+{
+  "fuente": "dataset_hospital_obredo_triaje.csv",
+  "sha256_bytes": "7831ba8f696d9fec4a09db223574c8a5e2a003b0e1b2919f79d846fdfc6bb567",
+  "sha256_contenido_normalizado": "a48d03f7e62632485c981fc4bfeca9f8b8b50c345c521ed5ec90952226a4dde1",
+  "semilla": 42,
+  "n_train": 12000,
+  "n_test": 3000,
+  "sha256_indices_test": "c612a2ca2cd240a644fc58b9a40f537fcd0fa868e7ae0ffa71edb4cf38e4d2b8",
+  "clase_positiva": "1 = triaje 4 o 5",
+  "entradas_del_modelo": [
+    "Edad",
+    "Hora_num",
+    "Sexo",
+    "Día"
+  ],
+  "umbral": 0.5,
+  "datos": {
+    "filas": 15000,
+    "objetivo_1": 8949,
+    "objetivo_0": 6051,
+    "pct_objetivo_1": 59.66,
+    "filas_repetidas_conservadas": 23
+  },
+  "parametros_fijos": {
+    "regresion_logistica": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 1000
+    },
+    "arbol_decision": {
+      "max_depth": 3,
+      "min_samples_leaf": 20
+    }
+  },
+  "rejillas": {
+    "logistica": {
+      "clf__C": [
+        0.01,
+        0.1,
+        1,
+        10,
+        100
+      ],
+      "clf__class_weight": [
+        null,
+        "balanced"
+      ]
+    },
+    "arbol": {
+      "clf__max_depth": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "clf__min_samples_leaf": [
+        20,
+        50,
+        100,
+        200,
+        500
+      ]
+    },
+    "cv_folds": 5,
+    "scoring": "roc_auc"
+  },
+  "busqueda_solo_con_train": {
+    "regresion_logistica": {
+      "mejores_parametros": {
+        "C": 0.01,
+        "class_weight": "balanced"
+      },
+      "auc_validacion_cruzada_train": 0.509240248148408
+    },
+    "arbol_decision": {
+      "mejores_parametros": {
+        "max_depth": 5,
+        "min_samples_leaf": 200
+      },
+      "auc_validacion_cruzada_train": 0.5114119326818642
+    }
+  },
+  "resultados_test_parametros_fijos": {
+    "base_mayoritaria": {
+      "n": 3000,
+      "accuracy": 0.5966666666666667,
+      "balanced_accuracy": 0.5,
+      "precision_clase1": 0.5966666666666667,
+      "recall_clase1": 1.0,
+      "f1_clase1": 0.7473903966597077,
+      "recall_clase0": 0.0,
+      "auc": 0.5,
+      "matriz_confusion": [
+        [
+          0,
+          1210
+        ],
+        [
+          0,
+          1790
+        ]
+      ]
+    },
+    "regresion_logistica": {
+      "n": 3000,
+      "accuracy": 0.49333333333333335,
+      "balanced_accuracy": 0.4933422595687705,
+      "precision_clase1": 0.5902406417112299,
+      "recall_clase1": 0.49329608938547487,
+      "f1_clase1": 0.5374315276932441,
+      "recall_clase0": 0.4933884297520661,
+      "auc": 0.4973103559721132,
+      "matriz_confusion": [
+        [
+          597,
+          613
+        ],
+        [
+          907,
+          883
+        ]
+      ]
+    },
+    "arbol_decision": {
+      "n": 3000,
+      "accuracy": 0.5963333333333334,
+      "balanced_accuracy": 0.501193499238192,
+      "precision_clase1": 0.5972455492106147,
+      "recall_clase1": 0.9932960893854749,
+      "f1_clase1": 0.7459618208516887,
+      "recall_clase0": 0.00909090909090909,
+      "auc": 0.4856964772150145,
+      "matriz_confusion": [
+        [
+          11,
+          1199
+        ],
+        [
+          12,
+          1778
+        ]
+      ]
+    }
+  },
+  "resultados_test_hiperparametros_ajustados": {
+    "regresion_logistica": {
+      "n": 3000,
+      "accuracy": 0.49566666666666664,
+      "balanced_accuracy": 0.49436031211043907,
+      "precision_clase1": 0.5912986156888596,
+      "recall_clase1": 0.5011173184357542,
+      "f1_clase1": 0.5424856365285757,
+      "recall_clase0": 0.48760330578512395,
+      "auc": 0.4980777044184866,
+      "matriz_confusion": [
+        [
+          590,
+          620
+        ],
+        [
+          893,
+          897
+        ]
+      ]
+    },
+    "arbol_decision": {
+      "n": 3000,
+      "accuracy": 0.5966666666666667,
+      "balanced_accuracy": 0.5,
+      "precision_clase1": 0.5966666666666667,
+      "recall_clase1": 1.0,
+      "f1_clase1": 0.7473903966597077,
+      "recall_clase0": 0.0,
+      "auc": 0.5153926774089294,
+      "matriz_confusion": [
+        [
+          0,
+          1210
+        ],
+        [
+          0,
+          1790
+        ]
+      ]
+    }
+  },
+  "diagnostico_senal": {
+    "univariado_todo_el_csv": {
+      "auc_edad": 0.5002570802848563,
+      "auc_hora": 0.4893400231455358,
+      "p_chi2_sexo": 0.4414109148418286,
+      "p_chi2_dia": 0.9707081796197076,
+      "p_chi2_hora_24_categorias": 0.37145637014190286
+    },
+    "control_etiquetas_barajadas": {
+      "auc_cv_real_logistica": 0.5067838509438194,
+      "auc_cv_etiquetas_al_azar_media": 0.49883782390857345,
+      "auc_cv_etiquetas_al_azar_sd": 0.007111399681180932,
+      "auc_cv_etiquetas_al_azar_max": 0.5123449263171925,
+      "n_permutaciones": 30
+    },
+    "auc_test_si_no_hubiera_relacion": {
+      "error_estandar": 0.010745414528617105,
+      "limite_inferior": 0.47893898752391045,
+      "limite_superior": 0.5210610124760895
+    }
+  },
+  "entorno": {
+    "python": "3.12.0",
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.9.0"
+  }
+}

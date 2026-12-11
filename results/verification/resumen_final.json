@@ -1,0 +1,11 @@
+{
+  "notebooks_vigentes": 7,
+  "todos_ejecutados_sin_error": true,
+  "pruebas_aprobadas": 29,
+  "dependencias_resueltas": true,
+  "cifras_conciliadas": true,
+  "enlaces_readme_verificados": true,
+  "excel_es_entrada_externa": true,
+  "pdf_final_pendiente": true,
+  "deck_final_pendiente": true
+}
